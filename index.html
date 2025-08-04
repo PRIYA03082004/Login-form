@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Form</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="login-box">
+    <h2>Sign in</h2>
+    <form id="loginForm">
+      <div class="input-group">
+        <input type="text" id="email" placeholder="Email or Mobile No" required />
+        <i class="fas fa-envelope icon"></i>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password" required />
+        <i class="fas fa-lock icon"></i>
+      </div>
+      <div class="remember-me">
+        <input type="checkbox" id="remember" />
+        <label for="remember">Remember Me</label>
+      </div>
+      <button type="submit" class="sign-in-btn">Sign In</button>
+      <div class="separator">- OR -</div>
+      <button type="button" class="forgot-btn">Forgot Password</button>
+      <a href="#" class="admin-link">Admin Login</a>
+      <p id="message"></p>
+    </form>
+  </div>
+
+
+  <script>
+
+
+
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const message = document.getElementById("message");
+
+  if (email === "user@example.com" && password === "123456") {
+    message.style.color = "green";
+    message.textContent = "Login successful!";
+  } 
+  else {
+    message.style.color = "red";
+    message.textContent = "Invalid credentials.";
+  }
+});
+
+  </script>
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
+  
